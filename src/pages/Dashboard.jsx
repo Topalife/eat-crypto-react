@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 
@@ -130,13 +130,13 @@ export default function Dashboard() {
     <div style={{ minHeight:'100vh', background:'var(--bg)' }}>
       <div className="bg-layer" />
       <nav style={{ position:'fixed', top:0, left:0, right:0, zIndex:100, padding:'14px 32px', display:'flex', alignItems:'center', justifyContent:'space-between', background:'rgba(5,5,16,.92)', backdropFilter:'blur(20px)', borderBottom:'1px solid rgba(0,255,247,.1)' }}>
-        <a href="/" style={{ fontFamily:"'Orbitron',monospace", fontWeight:900, fontSize:24, letterSpacing:4, textDecoration:'none' }}>
+        <Link to="/" style={{ fontFamily:"'Orbitron',monospace", fontWeight:900, fontSize:24, letterSpacing:4, textDecoration:'none' }}>
           <span style={{ color:'var(--cyan)', textShadow:'0 0 20px var(--cyan)' }}>EAT</span><span style={{ color:'var(--magenta)' }}>CRYPTO</span>
-        </a>
+        </Link>
         <div style={{ display:'flex', alignItems:'center', gap:12 }}>
           <div style={{ fontFamily:"'Share Tech Mono',monospace", fontSize:10, color:status.color, letterSpacing:1 }}>{status.text}</div>
-          <a href="/leaderboard" style={{ padding:'8px 16px', border:'1px solid rgba(255,215,0,.4)', color:'var(--gold)', background:'rgba(255,215,0,.05)', textDecoration:'none', fontFamily:"'Share Tech Mono',monospace", fontSize:10, letterSpacing:2, textTransform:'uppercase' }}>🏆 {isEn?'LEADERBOARD':'ЛИДЕРБОРД'}</a>
-          <a href="/roadmap"     style={{ padding:'8px 16px', border:'1px solid rgba(157,0,255,.4)', color:'var(--purple)', background:'rgba(157,0,255,.05)', textDecoration:'none', fontFamily:"'Share Tech Mono',monospace", fontSize:10, letterSpacing:2, textTransform:'uppercase' }}>◈ ROADMAP</a>
+          <Link to="/leaderboard" style={{ padding:'8px 16px', border:'1px solid rgba(255,215,0,.4)', color:'var(--gold)', background:'rgba(255,215,0,.05)', textDecoration:'none', fontFamily:"'Share Tech Mono',monospace", fontSize:10, letterSpacing:2, textTransform:'uppercase' }}>🏆 {isEn?'LEADERBOARD':'ЛИДЕРБОРД'}</Link>
+          <Link to="/roadmap"     style={{ padding:'8px 16px', border:'1px solid rgba(157,0,255,.4)', color:'var(--purple)', background:'rgba(157,0,255,.05)', textDecoration:'none', fontFamily:"'Share Tech Mono',monospace", fontSize:10, letterSpacing:2, textTransform:'uppercase' }}>◈ ROADMAP</Link>
           <span className="nav-nick">{username.toUpperCase()}</span>
           <button onClick={async()=>{await signOut();navigate('/')}} style={{ padding:'8px 14px', background:'transparent', border:'1px solid rgba(255,255,255,.2)', color:'rgba(224,232,255,.6)', fontFamily:"'Share Tech Mono',monospace", fontSize:10, letterSpacing:1, cursor:'pointer', textTransform:'uppercase' }}
             onMouseOver={e=>{e.target.style.borderColor='var(--red)';e.target.style.color='var(--red)'}}
